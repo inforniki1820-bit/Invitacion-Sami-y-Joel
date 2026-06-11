@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación: Sami y Joel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILOS CSS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ECE7E1; /* Fondo externo */
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Contenedor tipo pantalla de celular */
+        .invitacion-container {
+            background-color: #F9F5F0; /* Fondo crema champaña exacto */
+            width: 100%;
+            max-width: 450px;
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px 24px;
+            overflow: hidden;
+        }
+
+        /* Título Curvo simulado */
+        .encabezado {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .titulo-save {
+            font-family: 'Cormorant Garamond', serif;
+            color: #94774F; /* Dorado bronce exacto */
+            font-size: 32px;
+            letter-spacing: 5px;
+            font-weight: 400;
+            text-transform: uppercase;
+        }
+
+        /* EL ARCO DE LA FOTO */
+        .marco-arco {
+            width: 85%; 
+            height: 420px;
+            margin: 30px auto;
+            border-top-left-radius: 220px;
+            border-top-right-radius: 220px;
+            border-bottom-left-radius: 0px;
+            border-bottom-right-radius: 0px;
+            overflow: hidden;
+            box-shadow: 0px 8px 20px rgba(148, 119, 79, 0.15);
+            border: 1px solid rgba(148, 119, 79, 0.2);
+        }
+
+        .foto-novios {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* Pie de página con el texto elegante */
+        .pie-pagina {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .texto-elegante {
+            font-family: 'Cormorant Garamond', serif;
+            color: #4A4A4A;
+            font-size: 20px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* BOTÓN DE MÚSICA DE FONDO */
+        .boton-musica {
+            background-color: #94774F;
+            color: #F9F5F0;
+            border: none;
+            padding: 12px 24px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            letter-spacing: 2px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 15px auto 0 auto;
+            display: block;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            transition: background 0.3s;
+        }
+
+        .boton-musica:hover {
+            background-color: #7A613F;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="invitacion-container">
+
+        <header class="encabezado">
+            <h1 class="titulo-save">Save The Date</h1>
+        </header>
+
+        <section class="marco-arco">
+            <img src="foto-gala.jpg" alt="Sami y Joel" class="foto-novios">
+        </section>
+
+        <footer class="pie-pagina">
+            <p class="texto-elegante">Please join our families and friends<br>for a joyful celebration</p>
+            
+            <button class="boton-musica" id="btnMusica">🎵 ESCUCHAR MÚSICA</button>
+        </footer>
+
+    </main>
+
+    <audio id="musicaBoda" src="cancion.mp3" loop></audio>
+
+    <script>
+        // --- LÓGICA JAVASCRIPT PARA LA MÚSICA ---
+        const boton = document.getElementById('btnMusica');
+        const audio = document.getElementById('musicaBoda');
+
+        boton.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                boton.innerText = "⏸️ PAUSAR MÚSICA";
+            } else {
+                audio.pause();
+                boton.innerText = "🎵 ESCUCHAR MÚSICA";
+            }
+        });
+    </script>
+
+</body>
+</html>
